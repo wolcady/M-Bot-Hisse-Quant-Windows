@@ -25,7 +25,9 @@ def main():
                 sorted=bool(frame.index.is_monotonic_increasing),
                 missing_columns=[col for col in required if col not in frame],
                 missing_by_column=frame.isna().sum().to_dict(),
-                sample=json.loads(frame.tail(3).reset_index().to_json(orient="records", date_format="iso")),
+                sample=json.loads(
+                    frame.tail(3).reset_index().to_json(orient="records", date_format="iso")
+                ),
             )
         except Exception as exc:
             row.update(status="error", type=type(exc).__name__, message=str(exc))
