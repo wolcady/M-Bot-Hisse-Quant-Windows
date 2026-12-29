@@ -1,6 +1,6 @@
 # M-Bot-Hisse-Quant Windows Master Plan
 
-Status: Phase 1 foundation started; Windows runtime verification pending  
+Status: Phase 1 foundation implemented; native Windows runtime verification pending  
 Runtime target: Windows  
 Design reference: V0.33 archived in wolcady/Memobot-Hisse/design/v6/v0.33  
 Execution scope: local/paperless analysis only; no broker orders, options, deployment, or paid cloud execution.
@@ -155,3 +155,19 @@ Not yet verified:
 - The minimal service is not a UI and does not include persistence, market data, analysis, scheduling, or recommendations.
 
 Next Phase 1 action: run the documented launcher on Windows, confirm the root and health endpoints, then add configuration validation and the UI/API integration boundary. Keep market data and analysis for Phase 2.
+
+
+## Phase 1 progress record
+
+Implemented in the repository:
+- Python project metadata with no runtime dependencies.
+- Windows PowerShell launcher and validated local-only host, port, and log-level configuration.
+- Minimal local HTTP service with root, health, and versioned status endpoints.
+- Initial typed instrument, market, data-quality, and analysis-run contracts.
+- API boundary documentation and README startup instructions.
+
+Not yet verified:
+- A native Windows Python 3.12 run. The current execution workspace is not a Windows host, so the Windows launcher and runtime behavior have not been executed here.
+- The service is a backend shell, not the V0.33 UI. It does not include persistence, market data, analysis, scheduling, or recommendations.
+
+Next Phase 1 action: run the documented launcher on Windows, confirm the root, health, and status endpoints, then add UI/API integration scaffolding. Keep market data and analysis for Phase 2.
