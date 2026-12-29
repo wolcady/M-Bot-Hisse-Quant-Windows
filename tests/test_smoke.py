@@ -38,7 +38,13 @@ class ServiceSmokeTest(unittest.TestCase):
 
     def test_ui(self):
         with urlopen(self.base + "/", timeout=5) as response:
-            self.assertIn(b"prototype/v0.33/prototype.html", response.read())
+            body = response.read()
+            self.assertIn(b"/ui/demo.html", body)
+            self.assertNotIn(b"<iframe", body)
+        with urlopen(self.base + "/ui/demo.html", timeout=5) as response:
+            body = response.read()
+            self.assertIn(b"prototype/v0.33/prototype.html", body)
+            self.assertIn(b"GERCEK VERI DEGIL", body)
         with urlopen(self.base + "/ui/prototype/v0.33/prototype.html", timeout=5) as response:
             self.assertEqual(response.status, 200)
 
