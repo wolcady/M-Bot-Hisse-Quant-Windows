@@ -35,4 +35,6 @@ Treat it as a visual and interaction reference. Do not modify the source design.
 
 Requires Python 3.12 on Windows. From PowerShell, run `./run.ps1`, then open `http://127.0.0.1:8765/health` or `http://127.0.0.1:8765/api/v1/status`. The current service is a foundation-only health shell; it has no market feed, analysis, recommendations, or persistent storage. Stop with Ctrl+C.
 
-Windows verification steps are in [docs/WINDOWS-SETUP.md](docs/WINDOWS-SETUP.md). The local API contract is in [docs/API-CONTRACT.md](docs/API-CONTRACT.md).\n\nSee [docs/MASTER-PLAN.md](docs/MASTER-PLAN.md) for the phased plan.
+Windows verification steps are in [docs/WINDOWS-SETUP.md](docs/WINDOWS-SETUP.md). The local API contract is in [docs/API-CONTRACT.md](docs/API-CONTRACT.md).
+
+See [docs/MASTER-PLAN.md](docs/MASTER-PLAN.md) for the phased plan.
