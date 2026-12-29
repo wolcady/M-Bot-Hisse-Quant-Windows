@@ -36,7 +36,7 @@ Returns implemented and out-of-scope capabilities for the UI to render an honest
 
 ## Error shape
 
-Unknown paths return HTTP 404 with `{"error":"not_found"}`.
+GET errors return JSON with `error` (stable code), `message` (safe text), and `request_id` (correlation ID). Unknown paths return 404 / `not_found`. Unexpected request failures before response headers return 500 / `internal_error`; details remain in server logs. Client disconnects are logged. A failed GET does not terminate the server. This boundary does not yet implement worker-level recovery or write endpoints.
 
 ## Domain contracts
 
