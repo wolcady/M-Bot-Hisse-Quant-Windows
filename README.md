@@ -33,6 +33,6 @@ Treat it as a visual and interaction reference. Do not modify the source design.
 
 ## Local development shell
 
-Requires Python 3.12 on Windows. From PowerShell, run `./run.ps1`, then open `http://127.0.0.1:8765/health`. The current service is a foundation-only health shell; it has no market feed, analysis, recommendations, or persistent storage. Stop with Ctrl+C.
+Requires Python 3.12 on Windows. From PowerShell, run `./run.ps1`, then open `http://127.0.0.1:8765/health` or `http://127.0.0.1:8765/api/v1/status`. The current service is a foundation-only health shell; it has no market feed, analysis, recommendations, or persistent storage. Stop with Ctrl+C.
 
 See [docs/MASTER-PLAN.md](docs/MASTER-PLAN.md) for the phased plan.
