@@ -121,3 +121,21 @@ Handoff prompt: Continue Phase 10 only. Confirm end-to-end UI behavior, runtime 
 ## Completion rule
 
 A task is complete only when the behavior works in the Windows application, the relevant UI reflects its state, and the evidence/limitations are documented. A checkbox, placeholder, mock value, or CI pass by itself is not completion.
+
+
+## Current project state
+
+- Repository: wolcady/M-Bot-Hisse-Quant-Windows, default branch main.
+- The repository contains planning/bootstrap documentation only; no application runtime is implemented yet.
+- Accepted design source remains in wolcady/Memobot-Hisse/design/v6/v0.33. Treat it as a read-only reference.
+- Platform decision: Windows. WSL2 is not part of the runtime plan.
+- Cadence decision: run an initial market analysis for each market day and refresh every 15 minutes while that market is open. Use the exchange calendar and timezone for each market. A failed or stale refresh must be visible and must not silently refresh recommendations from old data.
+- Scope decision: BIST and US stocks only; no options, broker connection, or order submission. Backtest is autonomous only.
+
+## Recommended next action
+
+Start Phase 1 in this repository. First inspect the repository and current Windows environment, then establish a small runnable Windows application skeleton and typed domain/API contracts. Keep the V0.33 design reference unchanged. Do not implement market data or analysis logic before the Phase 1 foundation is agreed and runnable.
+
+Suggested next-chat prompt:
+
+> Continue M-Bot-Hisse-Quant-Windows Phase 1 from docs/MASTER-PLAN.md. The product is Windows-first and uses the accepted V0.33 design in wolcady/Memobot-Hisse/design/v6/v0.33 as a read-only reference. Inspect the current repo and environment, establish the Windows runtime baseline, package layout, configuration, typed domain/API contracts, logging/health states, and minimal runnable shell. Keep all source identifiers and filenames ASCII-only. No broker/order integration, US options, manual backtest, WSL2 requirement, paid cloud, or design edits. Work only on Phase 1; at its close, report evidence and prepare the next-chat prompt.
