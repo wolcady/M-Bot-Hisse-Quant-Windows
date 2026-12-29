@@ -1,4 +1,5 @@
 """Local service smoke tests."""
+
 import json
 import threading
 import unittest
