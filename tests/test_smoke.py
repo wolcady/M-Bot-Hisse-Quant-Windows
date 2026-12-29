@@ -61,6 +61,16 @@ class ServiceSmokeTest(unittest.TestCase):
                     self.assertIn(response.headers.get_content_type(), media_types)
                     self.assertTrue(response.read())
 
+    def test_runtime_modules(self):
+        for name in ("api.js", "service-state.js"):
+            with self.subTest(module=name):
+                with urlopen(self.base + "/ui/runtime/" + name, timeout=5) as response:
+                    self.assertIn(
+                        response.headers.get_content_type(),
+                        {"text/javascript", "application/javascript"},
+                    )
+                    self.assertTrue(response.read())
+
     def test_ui_missing_asset(self):
         with self.assertRaises(HTTPError) as context:
             urlopen(self.base + "/ui/missing.css", timeout=5)
