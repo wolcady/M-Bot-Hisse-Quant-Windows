@@ -4,6 +4,7 @@ import json
 import threading
 import unittest
 from http.server import ThreadingHTTPServer
+from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
@@ -45,4 +46,19 @@ class ServiceSmokeTest(unittest.TestCase):
         with self.assertRaises(HTTPError) as context:
             urlopen(self.base + "/missing", timeout=5)
         self.assertEqual(context.exception.code, 404)
-        context.exception.close()
+        with context.exception as response:
+            payload = json.load(response)
+        self.assertEqual(payload["error"], "not_found")
+        self.assertEqual(len(payload["request_id"]), 32)
+
+    def test_internal_error_isolated(self):
+        with patch.object(RequestHandler, "_dispatch_get", side_effect=RuntimeError("private")):
+            with self.assertRaises(HTTPError) as context:
+                urlopen(self.base + "/health", timeout=5)
+            self.assertEqual(context.exception.code, 500)
+            with context.exception as response:
+                payload = json.load(response)
+            self.assertEqual(payload["error"], "internal_error")
+            self.assertNotIn("private", json.dumps(payload))
+        with urlopen(self.base + "/health", timeout=5) as response:
+            self.assertEqual(response.status, 200)
