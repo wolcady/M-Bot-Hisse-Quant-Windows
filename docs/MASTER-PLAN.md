@@ -1,6 +1,6 @@
 # M-Bot-Hisse-Quant Windows Master Plan
 
-Status: Phase 1 foundation implemented; native Windows runtime verification pending  
+Status: Phase 1 foundation implemented and baseline endpoints verified on native Windows; latest domain-contract addition awaits one package import check  
 Runtime target: Windows  
 Design reference: V0.33 archived in wolcady/Memobot-Hisse/design/v6/v0.33  
 Execution scope: local/paperless analysis only; no broker orders, options, deployment, or paid cloud execution.
@@ -135,7 +135,7 @@ A task is complete only when the behavior works in the Windows application, the 
 ## Current project state
 
 - Repository: wolcady/M-Bot-Hisse-Quant-Windows, default branch main.
-- Phase 1 contains a minimal Windows backend shell, typed contracts, API documentation, and a PowerShell launcher; native Windows execution is still awaiting user verification.
+- Phase 1 contains the Windows backend shell, PowerShell launcher, API boundary, and typed product domain contracts. The user confirmed the native Windows launcher plus root, health, and status endpoints worked before the latest typed-contract addition.
 - Accepted design source remains in wolcady/Memobot-Hisse/design/v6/v0.33. Treat it as a read-only reference.
 - Platform decision: Windows. WSL2 is not part of the runtime plan.
 - Cadence decision: run an initial market analysis for each market day and refresh every 15 minutes while that market is open. Use the exchange calendar and timezone for each market. A failed or stale refresh must be visible and must not silently refresh recommendations from old data.
@@ -143,24 +143,27 @@ A task is complete only when the behavior works in the Windows application, the 
 
 ## Recommended next action
 
-Pull the current `main` branch on Windows and follow `docs/WINDOWS-SETUP.md`. Confirm the launcher and root, health, and status endpoints before continuing Phase 1. Keep market data and analysis logic for Phase 2.
+Pull the current `main` branch on Windows and run the package import check and documented endpoints. If those pass, close Phase 1 and begin Phase 2 market-data/provider evaluation. Keep market data and analysis logic in Phase 2.
 
 Suggested next-chat prompt:
 
-> Continue M-Bot-Hisse-Quant-Windows Phase 1 from `docs/MASTER-PLAN.md`. The user has been asked to pull `main` on Windows and verify the launcher plus root, health, and status endpoints. Read the reported console/API output, resolve any Windows-specific issue, and then finish the Phase 1 UI/API integration boundary. Keep the V0.33 reference read-only and source identifiers ASCII-only. No broker/order integration, US options, manual backtest, WSL2 requirement, paid cloud, or design edits. At phase close, report evidence and prepare the Phase 2 handoff prompt.
+> Continue M-Bot-Hisse-Quant-Windows Phase 1 from `docs/MASTER-PLAN.md`. The user confirmed the native Windows launcher, root, health, and status endpoints. Pull the latest `main`, import `mbot_hisse_quant.contracts` under Python 3.12, and repeat the endpoint smoke check. If successful, close Phase 1 and proceed to Phase 2 provider and market-data contracts. Keep the V0.33 reference read-only and source identifiers ASCII-only. No broker/order integration, US options, manual backtest, WSL2 requirement, paid cloud, or design edits. At phase close, report evidence and prepare the next-phase prompt.
 
 
 ## Phase 1 progress record
 
-Implemented in the repository:
-- Python project metadata with no runtime dependencies.
-- Windows PowerShell launcher and validated local-only host, port, and log-level configuration.
-- Minimal local HTTP service with root, health, and versioned status endpoints.
-- Initial typed instrument, market, data-quality, and analysis-run contracts.
-- API boundary documentation and README startup instructions.
+Implemented:
+- Python 3.12 project metadata, package layout, PowerShell launcher, local-only configuration validation, and structured service logging.
+- Local HTTP shell with root, health, versioned capability status, JSON errors, and documented API boundary.
+- Typed domain contracts for instruments, data quality, analysis runs, recommendations, user-entered position events, autonomous backtest runs, reports, and notifications.
+- Windows setup and manual smoke-check instructions.
 
-Not yet verified:
-- A native Windows Python 3.12 run. The current execution workspace is not a Windows host, so the Windows launcher and runtime behavior have not been executed here.
-- The service is a backend shell, not the V0.33 UI. It does not include persistence, market data, analysis, scheduling, or recommendations.
+User verification:
+- The user ran the launcher on native Windows and confirmed successful responses from `/`, `/health`, and `/api/v1/status`.
+- A subsequent launcher fix added the `src` package path; the user then confirmed the service started successfully.
 
-Next Phase 1 action: run the documented launcher on Windows, confirm the root, health, and status endpoints, then add UI/API integration scaffolding. Keep market data and analysis for Phase 2.
+Remaining Phase 1 check:
+- Import the latest domain contract module under Python 3.12 after pulling the newest commit. Then repeat the endpoint smoke check to close Phase 1.
+
+Known limits:
+- This is a backend shell, not the V0.33 UI. Persistence, market data, analysis, scheduling, and recommendations are not implemented.
