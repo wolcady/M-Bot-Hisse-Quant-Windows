@@ -31,10 +31,10 @@ Treat it as a visual and interaction reference. Do not modify the source design.
 - A task is complete when its behavior is connected to the UI and observable with real application state; a task label or successful CI run alone is insufficient.
 - No broker credentials, order APIs, options, paid cloud execution, or deployment are part of the initial project.
 
-## Local development shell
+## Local application
 
-Requires Python 3.12 on Windows. From PowerShell, run `./run.ps1`, then open `http://127.0.0.1:8765/health` or `http://127.0.0.1:8765/api/v1/status`. The current service is a foundation-only health shell; it has no market feed, analysis, recommendations, or persistent storage. Stop with Ctrl+C.
+Requires Python 3.12 on Windows. From PowerShell, run `./run.ps1`, then open `http://127.0.0.1:8765/` to see the accepted V0.33 design prototype. The shell shows live process health, market-data connection state, and analysis implementation state. The prototype itself remains a demo with synthetic values and is not connected to market data, analysis, recommendations, or persistent storage. Stop the service with Ctrl+C.
 
-Windows verification steps are in [docs/WINDOWS-SETUP.md](docs/WINDOWS-SETUP.md). The local API contract is in [docs/API-CONTRACT.md](docs/API-CONTRACT.md).
+Windows verification steps are in [docs/WINDOWS-SETUP.md](docs/WINDOWS-SETUP.md). The local API contract is in [docs/API-CONTRACT.md](docs/API-CONTRACT.md). The archived V0.33 source is under [ui/prototype/v0.33](ui/prototype/v0.33).
 
 See [docs/MASTER-PLAN.md](docs/MASTER-PLAN.md) for the phased plan.
