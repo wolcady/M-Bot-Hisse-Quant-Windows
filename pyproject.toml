@@ -20,7 +20,7 @@ where = ["src"]
 
 [project.optional-dependencies]
 dev = [
-    "ruff>=0.17,<0.18",
+    "ruff==0.11.13",
 ]
 
 [tool.ruff]
