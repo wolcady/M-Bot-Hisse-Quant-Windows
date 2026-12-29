@@ -42,6 +42,31 @@ class ServiceSmokeTest(unittest.TestCase):
         with urlopen(self.base + "/ui/prototype/v0.33/prototype.html", timeout=5) as response:
             self.assertEqual(response.status, 200)
 
+    def test_ui_assets(self):
+        assets = {
+            "superboard.css": {"text/css"},
+            "superboard.js": {"text/javascript", "application/javascript"},
+        }
+        for name, media_types in assets.items():
+            with self.subTest(asset=name):
+                url = self.base + "/ui/prototype/v0.33/" + name
+                with urlopen(url, timeout=5) as response:
+                    self.assertEqual(response.status, 200)
+                    self.assertIn(response.headers.get_content_type(), media_types)
+                    self.assertTrue(response.read())
+
+    def test_ui_missing_asset(self):
+        with self.assertRaises(HTTPError) as context:
+            urlopen(self.base + "/ui/missing.css", timeout=5)
+        self.assertEqual(context.exception.code, 404)
+        context.exception.close()
+
+    def test_ui_path_boundary(self):
+        with self.assertRaises(HTTPError) as context:
+            urlopen(self.base + "/ui/../pyproject.toml", timeout=5)
+        self.assertEqual(context.exception.code, 404)
+        context.exception.close()
+
     def test_unknown_route(self):
         with self.assertRaises(HTTPError) as context:
             urlopen(self.base + "/missing", timeout=5)
