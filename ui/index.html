@@ -33,22 +33,6 @@
     </nav>
   </header>
   <iframe title="M-Bot Hisse V0.33 tasarim prototipi" src="/ui/prototype/v0.33/prototype.html"></iframe>
-  <script>
-    const stateElement = document.getElementById("state");
-    async function refreshServiceState() {
-      try {
-        const response = await fetch("/health", { cache: "no-store" });
-        if (!response.ok) throw new Error("health request failed");
-        const health = await response.json();
-        stateElement.dataset.kind = health.status === "ok" ? "ok" : "warn";
-        stateElement.textContent = "API: " + health.status + " | Veri: " + health.market_data + " | Analiz: " + health.analysis;
-      } catch (error) {
-        stateElement.dataset.kind = "warn";
-        stateElement.textContent = "Yerel servis bagli degil";
-      }
-    }
-    refreshServiceState();
-    window.setInterval(refreshServiceState, 5000);
-  </script>
+  <script type="module" src="/ui/runtime/service-state.js"></script>
 </body>
 </html>
