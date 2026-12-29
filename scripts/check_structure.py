@@ -1,7 +1,8 @@
 """Check handwritten Python source boundaries."""
-from pathlib import Path
+
 import ast
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "src"
