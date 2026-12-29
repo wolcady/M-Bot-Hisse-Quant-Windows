@@ -7,7 +7,7 @@ Execution scope: local/paperless analysis only; no broker orders, options, deplo
 
 ## Product flow
 
-Market analysis -> sector analysis -> stock universe scan -> fundamental/technical/quant analysis -> transparent recommendation -> model portfolio and optional personal tracking -> reports and notifications.
+Market analysis (refresh every 15 minutes) -> sector analysis -> stock universe scan -> fundamental/technical/quant analysis -> transparent recommendation -> model portfolio and optional personal tracking -> reports and notifications.
 
 ## Phase 1 - Windows foundation and contracts
 
@@ -25,9 +25,9 @@ Handoff prompt: Continue Phase 1 only. Inspect the current repository state, fol
 7. Implement instrument and exchange-calendar registries for BIST and US equities.
 8. Add normalized historical and latest market data access with coverage checks.
 9. Build market regime, breadth, volatility, and benchmark analysis.
-10. Expose a market-first analysis screen with timestamps, source, and data-quality status.
+10. Expose a market-first analysis screen with timestamps, source, and data-quality status. Refresh market analysis every 15 minutes during the relevant market day and clearly show the last successful refresh.
 
-Handoff prompt: Continue Phase 2 only. Verify source licensing and data freshness semantics. Show market-level findings before stock-level recommendations.
+Handoff prompt: Continue Phase 2 only. Verify source licensing and data freshness semantics. Refresh market analysis every 15 minutes during relevant market days; show last successful refresh, current data age, and stale-feed state. Compare intraday moves with prior closes, market breadth, sectors, volatility, and regime before updating recommendations. Show market-level findings before stock-level recommendations.
 
 ## Phase 3 - Sector and universe analysis
 
@@ -53,7 +53,7 @@ Handoff prompt: Continue Phase 4 only. Add plugins through the shared contract; 
 
 21. Define factor definitions, normalization, universe-aware ranking, and provenance.
 22. Implement quant scoring with explicit component contributions.
-23. Add regime-aware eligibility, confidence calibration, and data sufficiency rules.
+23. Add regime-aware eligibility, confidence calibration, data sufficiency rules, and recommendation refresh behavior for each 15-minute market-analysis cycle.
 24. Record every candidate, veto, and decision with reproducible inputs.
 25. Expose quant run status, coverage, metrics, lineage, and explanations in Quant Lab.
 
@@ -84,7 +84,7 @@ Handoff prompt: Continue Phase 7 only. Distinguish scenario return from probabil
 36. Add user-entered buy, add, partial sale, and full sale records without broker access.
 37. Track average cost, realized/unrealized P&L, fees, and position history.
 38. Compare personal positions with current recommendation and risk state.
-39. Trigger take-profit, stop, invalidation, and stale-data notifications.
+39. Trigger take-profit, stop, invalidation, and stale-data notifications; refresh monitored market and position context on the 15-minute analysis cycle.
 40. Keep the personal ledger independent from the model portfolio and recommendation archive.
 
 Handoff prompt: Continue Phase 8 only. All personal transactions are user-entered records; no order action is available.
@@ -109,7 +109,7 @@ Handoff prompt: Continue Phase 9 only. Report and notification delivery must sho
 
 Handoff prompt: Continue Phase 10 only. Confirm end-to-end UI behavior, runtime evidence, and known limitations before declaring completion.
 
-## Non-goals
+## Market analysis cadence and decision policy\n\n- Schedule a market analysis refresh every 15 minutes during relevant exchange trading days. Use each market's own calendar and timezone; do not assume BIST and US sessions overlap.\n- Store scheduled time, actual run time, source timestamps, data age, coverage, run status, and failure reason. The UI must show the last successful analysis and must never present stale data as current.\n- Recompute market regime, benchmark moves, breadth, sector leadership, volatility, and relevant news/event context before recalculating stock candidates.\n- Compare intraday changes with prior closes and the broader market. A single prior-day decline followed by a sharp rise is context for analysis, not by itself a buy/sell rule.\n- When data is incomplete, delayed, or a scheduled run fails, label the analysis stale/partial and suppress or flag affected recommendations according to explicit data-quality rules. Do not silently reuse old outputs as fresh.\n- Keep the 15-minute cadence configurable by market and expose scheduler health, duration, missed runs, and next run in the Control and Market screens.\n\n## Non-goals
 
 - Broker/account connectivity or order submission.
 - US options and options analytics.
