@@ -109,7 +109,16 @@ Handoff prompt: Continue Phase 9 only. Report and notification delivery must sho
 
 Handoff prompt: Continue Phase 10 only. Confirm end-to-end UI behavior, runtime evidence, and known limitations before declaring completion.
 
-## Market analysis cadence and decision policy\n\n- Schedule a market analysis refresh every 15 minutes during relevant exchange trading days. Use each market's own calendar and timezone; do not assume BIST and US sessions overlap.\n- Store scheduled time, actual run time, source timestamps, data age, coverage, run status, and failure reason. The UI must show the last successful analysis and must never present stale data as current.\n- Recompute market regime, benchmark moves, breadth, sector leadership, volatility, and relevant news/event context before recalculating stock candidates.\n- Compare intraday changes with prior closes and the broader market. A single prior-day decline followed by a sharp rise is context for analysis, not by itself a buy/sell rule.\n- When data is incomplete, delayed, or a scheduled run fails, label the analysis stale/partial and suppress or flag affected recommendations according to explicit data-quality rules. Do not silently reuse old outputs as fresh.\n- Keep the 15-minute cadence configurable by market and expose scheduler health, duration, missed runs, and next run in the Control and Market screens.\n\n## Non-goals
+## Market analysis cadence and decision policy
+
+- Schedule a market analysis refresh every 15 minutes during relevant exchange trading days. Use each market's own calendar and timezone; do not assume BIST and US sessions overlap.
+- Store scheduled time, actual run time, source timestamps, data age, coverage, run status, and failure reason. The UI must show the last successful analysis and must never present stale data as current.
+- Recompute market regime, benchmark moves, breadth, sector leadership, volatility, and relevant news/event context before recalculating stock candidates.
+- Compare intraday changes with prior closes and the broader market. A single prior-day decline followed by a sharp rise is context for analysis, not by itself a buy/sell rule.
+- When data is incomplete, delayed, or a scheduled run fails, label the analysis stale/partial and suppress or flag affected recommendations according to explicit data-quality rules. Do not silently reuse old outputs as fresh.
+- Keep the 15-minute cadence configurable by market and expose scheduler health, duration, missed runs, and next run in the Control and Market screens.
+
+## Non-goals
 
 - Broker/account connectivity or order submission.
 - US options and options analytics.
@@ -126,7 +135,7 @@ A task is complete only when the behavior works in the Windows application, the 
 ## Current project state
 
 - Repository: wolcady/M-Bot-Hisse-Quant-Windows, default branch main.
-- The repository contains planning/bootstrap documentation only; no application runtime is implemented yet.
+- Phase 1 contains a minimal Windows backend shell, typed contracts, API documentation, and a PowerShell launcher; native Windows execution is still awaiting user verification.
 - Accepted design source remains in wolcady/Memobot-Hisse/design/v6/v0.33. Treat it as a read-only reference.
 - Platform decision: Windows. WSL2 is not part of the runtime plan.
 - Cadence decision: run an initial market analysis for each market day and refresh every 15 minutes while that market is open. Use the exchange calendar and timezone for each market. A failed or stale refresh must be visible and must not silently refresh recommendations from old data.
@@ -134,27 +143,11 @@ A task is complete only when the behavior works in the Windows application, the 
 
 ## Recommended next action
 
-Start Phase 1 in this repository. First inspect the repository and current Windows environment, then establish a small runnable Windows application skeleton and typed domain/API contracts. Keep the V0.33 design reference unchanged. Do not implement market data or analysis logic before the Phase 1 foundation is agreed and runnable.
+Pull the current `main` branch on Windows and follow `docs/WINDOWS-SETUP.md`. Confirm the launcher and root, health, and status endpoints before continuing Phase 1. Keep market data and analysis logic for Phase 2.
 
 Suggested next-chat prompt:
 
-> Continue M-Bot-Hisse-Quant-Windows Phase 1 from docs/MASTER-PLAN.md. The product is Windows-first and uses the accepted V0.33 design in wolcady/Memobot-Hisse/design/v6/v0.33 as a read-only reference. Inspect the current repo and environment, establish the Windows runtime baseline, package layout, configuration, typed domain/API contracts, logging/health states, and minimal runnable shell. Keep all source identifiers and filenames ASCII-only. No broker/order integration, US options, manual backtest, WSL2 requirement, paid cloud, or design edits. Work only on Phase 1; at its close, report evidence and prepare the next-chat prompt.
-
-
-## Phase 1 progress record
-
-Implemented in the repository:
-- Python project metadata with no runtime dependencies.
-- Windows PowerShell launcher.
-- Minimal local HTTP service with root and health endpoints.
-- Initial typed instrument, market, data-quality, and analysis-run contracts.
-- README startup instructions.
-
-Not yet verified:
-- A native Windows Python 3.12 run. The current execution workspace is not a Windows host, so the Windows launcher and runtime behavior have not been executed here.
-- The minimal service is not a UI and does not include persistence, market data, analysis, scheduling, or recommendations.
-
-Next Phase 1 action: run the documented launcher on Windows, confirm the root and health endpoints, then add configuration validation and the UI/API integration boundary. Keep market data and analysis for Phase 2.
+> Continue M-Bot-Hisse-Quant-Windows Phase 1 from `docs/MASTER-PLAN.md`. The user has been asked to pull `main` on Windows and verify the launcher plus root, health, and status endpoints. Read the reported console/API output, resolve any Windows-specific issue, and then finish the Phase 1 UI/API integration boundary. Keep the V0.33 reference read-only and source identifiers ASCII-only. No broker/order integration, US options, manual backtest, WSL2 requirement, paid cloud, or design edits. At phase close, report evidence and prepare the Phase 2 handoff prompt.
 
 
 ## Phase 1 progress record
