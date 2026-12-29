@@ -1,155 +1,155 @@
-# M-Bot-Hisse-Quant Windows Master Plan
+# M-Bot-Hisse-Quant Windows Master Plan V1.0
 
-Status: Phase 1 foundation verified on Windows; Phase 2 UI integration is in progress  
-Runtime: Windows 10/11, Python 3.12, PowerShell  
-Design: accepted V0.33 prototype from `wolcady/Memobot-Hisse/design/v6/v0.33`, copied unchanged into this repository  
-Scope: BIST and US equities; analysis and recommendations only; no broker connection or order submission; no options; autonomous backtest only
+Approved 2026-12-29. 16 phases, 96 tasks. Repository wolcady/M-Bot-Hisse-Quant-Windows, main.
+Native Windows 10/11, Python 3.12, PowerShell; zero-cost target; BIST full equity universe and eligible US equities; no options, broker connection, order submission, manual backtests, WSL2 or paid cloud. Preserve accepted V0.33 archive unchanged.
 
-## Product flow
+## Decision flow
+Data quality -> market and sector regime -> fundamental eligibility (9 modules) -> technical signals (16 strategies, eligible stocks ONLY) -> news/event risk -> quant ranking and risk -> recommendation or no trade -> separate BIST/US simulated portfolios -> reports and notifications.
+A failed or unknown fundamental gate must not enter new-entry technical scanning. Record exclusions and reasons. Existing model and personal positions remain monitored for exits and risk regardless of gate status. Research may evaluate historical signals subject to point-in-time eligibility; never bypass the live gate.
+Initial daily market run and 15-minute session refresh per exchange calendar/timezone. Record source timestamps, age, coverage, scheduled/actual runs, missed runs and failures. Reassess active recommendations and positions; do not rerun full backtests every cycle. Stale or incomplete data suppresses or flags affected decisions.
 
-Local UI -> market analysis every 15 minutes during each market's session -> sector and universe analysis -> fundamental, technical, and quantitative evidence -> transparent recommendations -> simulated model portfolio and optional personal-position tracking -> reports and notifications.
+## Analysis candidates
+Fundamental: Value, Profitability, Growth, Financial Health, Cash Flow, Earnings Quality, Relative Valuation, Shareholder Return, Financial Strength (including appropriate Piotroski/financial distress models). Sector-specific rules, point-in-time data, normalized scores, missingness and evidence.
+Technical: Supertrend, EMA Crossover, MACD Momentum, ADX+DMI, Ichimoku, Fibonacci Retracement, RSI Reversal, Bollinger Mean Reversion, Donchian Breakout, Support Resistance Breakout, Volume Breakout, VWAP Reclaim, Keltner Channel, Bollinger Squeeze, Relative Strength Momentum, Z-Score Mean Reversion. Independent versioned plugins, shared indicators, entry/exit rules, regime eligibility. One qualifying strategy may suffice; correlated signals are not independent evidence. Exact lists and thresholds remain subject to validation.
+Quant: factor IC, correlations, ranking, calibrated probabilities, net expected returns, regime performance and sizing. Optimize bounded technical parameters and fundamental weights using chronological training/validation, locked OOS, costs, sample sufficiency, stability and multiple-testing controls. Champion-challenger, shadow testing, versioned automatic promotion only after acceptance gates, rollback and drift/decay monitoring. No uncontrolled code rewriting or guaranteed improvement.
+Backtest: autonomous research worker, initial history, closing outcome updates, overnight/weekend research, decay-triggered revalidation. Point-in-time universe and fundamentals, corporate actions, realistic fills, costs, liquidity, no lookahead/survivorship bias. Metrics: win rate, profit factor, Sharpe, Sortino, max drawdown, expectancy, holding period, target hit rate, MAE/MFE, regime performance, parameter stability. Preserve untouched test evidence.
+Recommendations: entry range, targets, stop, expected sessions, risk, reward/risk, target return vs net expected return, calibrated probability if supported, quantity and capital based on configurable risk budget, source time, model version, evidence and expiry. Unsupported estimates remain unknown. No forced daily buy.
+Portfolio: separate BIST TRY and US USD model portfolios, realistic simulated fills, configurable capital, sector and instrument limits, correlation, dynamic cash/risk budgets, benchmark comparison. Track every recommendation outcome separately from selected holdings. Personal ledger is independent, manual buys/adds/partial/full sales, fees and alerts.
+Approved enhancements: No Trade, Strategy Decay Detection, Shadow Testing, Factor Attribution, Strategy Attribution, Dynamic Risk Budget, Data Freshness Gate, Recommendation Audit, Model Rollback, Benchmark Comparison, Signal Deduplication, Portfolio Correlation.
 
-## Phase 1 - Windows foundation and contracts
+## Engineering
+PyPA src layout, modular monolith, separate heavy workers, ASCII source identifiers and files, localized UI text separate. Target 200-400 lines/module, review at 500, documented approval above 800. app.py composition root. See PYTHON-ENGINEERING-STRUCTURE.md. Preserve working code; one CI, real Windows and UI evidence, no fake data. Replace demo values screen by screen; unconnected fields explicitly unknown. GitHub-first, clean main, phase-end evidence and detailed next-chat prompt, local pull/test when needed. No unnecessary dependencies.
+Candidate repositories (not accepted until Windows/license/benchmark checks): Polars, DuckDB, NumPy, SciPy, Statsmodels, scikit-learn, Optuna, LightGBM, Qlib, VectorBT, NautilusTrader, Riskfolio-Lib, QuantStats, pandas-ta-classic, Pandera, APScheduler, Ruff, Import Linter, Lightweight Charts. Choose one primary backtest engine unless justified. CPU-first, GPU only where measured useful; prioritize UI/data/risk over research.
+Data constraints: BIST licensed vendor access and historical coverage must be verified; Alpaca IEX is single venue, SIP entitlement/delay must be explicit; exchange_calendars candidate for XIST and US calendars. Do not imply free full-market coverage. US universe eligibility remains to be specified.
 
-1. Define supported Windows versions, Python baseline, and reproducible setup.
-2. Establish the package layout and local-only configuration.
-3. Define typed records for instruments, data quality, analysis runs, recommendations, position events, backtests, reports, and notifications.
-4. Add process health, structured logging, and explicit unknown/error states.
-5. Create the versioned local API boundary and minimal runnable service shell.
+## Tasks
+### 1. FND - Windows and Python foundation
+- FND-001: Windows and Python 3.12
+- FND-002: Modular package architecture
+- FND-003: Dependency locking and virtual environment
+- FND-004: Ruff and architecture checks
+- FND-005: API contracts and error handling
+- FND-006: Single CI and Windows startup verification
 
-Status: implemented. User confirmed the native Windows launcher and the root, health, and versioned status endpoints. The latest domain contracts were also imported successfully under Python 3.12.
+### 2. UIX - UI integration
+- UIX-001: V0.33 archive integrity
+- UIX-002: Local UI server
+- UIX-003: API connection layer
+- UIX-004: Demo and real data separation
+- UIX-005: Screen-level data contracts
+- UIX-006: Windows browser and interaction verification
 
-Handoff prompt: Continue Phase 2 only. Preserve the exact archived V0.33 prototype. Make the local UI open from the Windows application and show real service state without presenting prototype values as live market information. Keep all source identifiers and filenames ASCII-only.
+### 3. DAT - Financial data
+- DAT-001: BIST full universe and price providers
+- DAT-002: US universe and price providers
+- DAT-003: KAP and SEC financials
+- DAT-004: Macro index and sector data
+- DAT-005: DuckDB and Parquet storage evaluation
+- DAT-006: Data quality freshness and corporate actions
 
-## Phase 2 - UI integration before market data
+### 4. MKT - Market and sector
+- MKT-001: Exchange calendars
+- MKT-002: Index trend and volatility
+- MKT-003: Breadth and liquidity
+- MKT-004: Regime classification
+- MKT-005: Sector rotation and relative strength
+- MKT-006: 15-minute scheduler and UI
 
-6. Copy the accepted self-contained V0.33 prototype and its manifest/source components into the new repository without editing the archived source.
-7. Serve the UI from the local Windows application at `http://127.0.0.1:8765/`.
-8. Connect the UI host to the local health API and show actual service, market-data, and analysis states.
-9. Preserve prototype navigation and interactions, clearly labeling its sample values as design/demo data.
-10. Verify the UI opens on Windows and that its service-state display updates after the service starts or stops.
+### 5. FUN - Fundamental analysis
+- FUN-001: Plugin contracts
+- FUN-002: Value and relative valuation
+- FUN-003: Profitability and growth
+- FUN-004: Financial health and cash flow
+- FUN-005: Earnings quality shareholder return and financial strength
+- FUN-006: Sector weights mandatory eligibility gate and UI
 
-Status: implementation is in progress; Windows browser verification is pending.
+### 6. TEC - Technical strategies
+- TEC-001: Strategy contracts and shared indicators
+- TEC-002: Five trend and momentum strategies
+- TEC-003: Three pullback and reversal strategies
+- TEC-004: Four breakout and volume strategies
+- TEC-005: Four volatility and statistical strategies
+- TEC-006: Signal deduplication parameters and UI
 
-Handoff prompt: Continue Phase 2 only. Pull the latest `main`, run `./run.ps1`, and open `http://127.0.0.1:8765/`. Confirm the V0.33 screens and interactions appear, that the top status reflects `/health`, and that the demo label remains clear. Do not change the accepted visual design or start market-data integration until this UI check passes.
+### 7. NWS - News and events
+- NWS-001: Source adapters
+- NWS-002: KAP and SEC event classification
+- NWS-003: Instrument and sector mapping
+- NWS-004: Sentiment and materiality
+- NWS-005: Risk veto and event calendar
+- NWS-006: News UI
 
-## Phase 3 - Market data and market analysis
+### 8. QNT - Quant research
+- QNT-001: Repository benchmark and selection
+- QNT-002: Factor normalization and ranking
+- QNT-003: Factor correlation and IC
+- QNT-004: Return and probability models
+- QNT-005: Regime-conditioned performance
+- QNT-006: Quant Lab and attribution
 
-11. Define provider adapter contracts, source attribution, entitlement/feed labels, and freshness metadata.
-12. Implement BIST and US exchange-calendar access with explicit timezone/session boundaries.
-13. Implement normalized latest and historical equity data access with adjustment policy and coverage/gap reporting.
-14. Build market regime, benchmark, breadth, volatility, and session-context analysis.
-15. Expose market-first analysis in the UI, refreshing every 15 minutes during each relevant market session and showing last success, data age, and failures.
+### 9. BKT - Autonomous backtest
+- BKT-001: Engine benchmark and selection
+- BKT-002: Historical simulation
+- BKT-003: Costs slippage and liquidity
+- BKT-004: Walk-forward OOS and leakage checks
+- BKT-005: Performance and holding-period statistics
+- BKT-006: Autonomous worker and UI
 
-Source constraints to resolve before enabling providers:
-- Borsa Istanbul says market data is distributed in real time, delayed, and end-of-day through licensed data vendors. Do not assume a full BIST feed is free. Its official historical-data pages point to the BIST data store.
-- Alpaca's free US stock feed is IEX, a single venue; consolidated SIP access is subscription-dependent, with 15-minute delayed SIP listed in standard access. Label feed scope and delay; do not treat IEX as whole-market breadth.
-- The `exchange_calendars` project is an Apache-2.0 calendar library and registers XIST (Istanbul). Use it only for calendars, not as a market-data provider.
+### 10. OPT - Learning and optimization
+- OPT-001: Optuna and alternatives
+- OPT-002: Technical parameter research
+- OPT-003: Fundamental weight research
+- OPT-004: Regime-specific profiles
+- OPT-005: Champion-challenger and shadow testing
+- OPT-006: Versioning rollback decay detection and UI
 
-References: [Borsa Istanbul data dissemination](https://www.borsaistanbul.com/en/data/data-dissemination), [Borsa Istanbul historical-data sales](https://www.borsaistanbul.com/en/data/historical-data-sales), [Alpaca market-data API](https://docs.alpaca.markets/us/docs/about-market-data-api), [Alpaca stock bars](https://docs.alpaca.markets/us/reference/stockbars), [exchange_calendars source](https://github.com/gerrymanoim/exchange_calendars).
+### 11. REC - Recommendations
+- REC-001: Decision fusion and no-trade policy
+- REC-002: Entry target and stop
+- REC-003: Expected return and probability
+- REC-004: Holding period and sizing
+- REC-005: Lifecycle and audit ledger
+- REC-006: Cards and Superboard
 
-Handoff prompt: Continue Phase 3 only. Compare provider coverage, licensing, update delay, historical depth, corporate actions, symbols, cost, and personal-use terms. Keep adapters replaceable and label coverage. Never silently substitute a partial feed for a full-market feed.
+### 12. MPT - Model portfolios
+- MPT-001: Separate BIST and US ledgers
+- MPT-002: Candidate selection
+- MPT-003: Risk budgets and correlation
+- MPT-004: Simulated fills and costs
+- MPT-005: Exit rebalancing and performance
+- MPT-006: UI and benchmark comparison
 
-## Phase 4 - Sector and universe analysis
+### 13. PPT - Personal portfolio
+- PPT-001: Manual buys and sells
+- PPT-002: Adds and partial sales
+- PPT-003: Cost and P&L
+- PPT-004: Position reassessment
+- PPT-005: Target stop and risk alerts
+- PPT-006: UI and ledger validation
 
-16. Define market-specific symbol and instrument identity, listing state, currency, and sector provenance.
-17. Build full BIST equity-universe ingestion and validation.
-18. Build configurable US equity-universe ingestion, symbol resolution, and listing filters.
-19. Calculate sector trends, relative strength, breadth, and risk summaries.
-20. Add searchable sector/universe rankings and connect their filters and empty states to real application state.
+### 14. COM - Reports and notifications
+- COM-001: Daily market reports
+- COM-002: Recommendation and portfolio reports
+- COM-003: Quant and backtest reports
+- COM-004: HTML/PDF archive
+- COM-005: Email and optional Slack
+- COM-006: Inbox and deduplication
 
-Handoff prompt: Continue Phase 4 only. Keep BIST and US identities explicit and expose universe coverage, exclusions, and timestamps.
+### 15. OPS - Operations
+- OPS-001: Worker priorities
+- OPS-002: CPU RAM disk optimization
+- OPS-003: Windows startup and recovery
+- OPS-004: Control Room telemetry
+- OPS-005: Backup and restore
+- OPS-006: Soak testing and failure isolation
 
-## Phase 5 - Extensible fundamental and technical analysis
+### 16. FIN - Final acceptance
+- FIN-001: All screens connected
+- FIN-002: Remove runtime demo values
+- FIN-003: BIST end-to-end
+- FIN-004: US end-to-end
+- FIN-005: Learning and portfolio validation
+- FIN-006: Operational observation and acceptance
 
-21. Define versioned analysis-plugin metadata, inputs, outputs, market support, and health contracts.
-22. Add point-in-time fundamental-data interfaces and initial fundamental analysis plugins.
-23. Add technical-analysis plugins and shared indicator computation.
-24. Add plugin registry, configuration, version history, and failure isolation.
-25. Show each plugin's evidence, contribution, missing inputs, and source timestamps in the UI.
-
-Handoff prompt: Continue Phase 5 only. New analysis must use the shared plugin contract. Preserve missing/late states and point-in-time financial data rules.
-
-## Phase 6 - Quant engine and autonomous backtest
-
-26. Define factor methods, normalization, universe-aware ranks, and reproducible provenance.
-27. Implement quant scores with visible component contributions, eligibility, and data sufficiency.
-28. Record candidates, vetoes, decisions, input snapshots, and method versions.
-29. Run autonomous, queued backtest research with progress, safe cancellation, and resumable jobs; do not add manual backtest creation.
-30. Add cost-aware, time-correct validation, walk-forward/out-of-sample results, drawdown, expectancy, and comparisons to Quant Lab.
-
-Handoff prompt: Continue Phase 6 only. Show quant and backtest lineage, failures, costs, sample sizes, and out-of-sample evidence. Never label synthetic or incomplete results as validated performance.
-
-## Phase 7 - Recommendation cards and model portfolio
-
-31. Define recommendation lifecycle, expiry, update/invalidation rules, and immutable decision snapshots.
-32. Calculate entry range, stop, targets, quantity, capital, and sizing rationale.
-33. Calculate expected return, risk, reward/risk, and horizon only where evidence supports each value.
-34. Present market, sector, fundamental, technical, quant, and backtest evidence on detailed cards.
-35. Maintain a simulated model portfolio that is separate from personal investments.
-
-Handoff prompt: Continue Phase 7 only. Make buy/hold/exit recommendations explainable; distinguish scenario return from probability-weighted expected return and show unsupported values as unavailable.
-
-## Phase 8 - Personal investment tracking and alerts
-
-36. Record user-entered buys, adds, partial sales, and full sales; never submit an order.
-37. Track average cost, fees, realized/unrealized P&L, and position history.
-38. Compare personal positions with current market, recommendation, and risk state.
-39. Alert on take-profit, stop, invalidation, recommendation expiry, and stale data.
-40. Keep personal transactions, model portfolio, and recommendation archive separate.
-
-Handoff prompt: Continue Phase 8 only. All personal trades are user-entered records. Confirm alerts are deduplicated and tied to the source data/run that triggered them.
-
-## Phase 9 - Reports, notifications, and operations
-
-41. Generate daily, weekly, and monthly market, recommendation, and portfolio reports.
-42. Add report archive, preview, and delivery status.
-43. Add notification inbox, read state, deduplication, and channel preferences.
-44. Show actual service, worker, data-provider, scheduler, and queue telemetry in the control room.
-45. Document local backup/restore and Windows troubleshooting.
-
-Handoff prompt: Continue Phase 9 only. Report delivery and alerts must show actual success/failure, timestamps, and source context. No external message should be sent without explicit user authorization.
-
-## Phase 10 - Integration and acceptance
-
-46. Connect all screens to application services while preserving the accepted V0.33 design language.
-47. Verify Windows startup, stop/restart, persistence, and graceful provider/worker failures.
-48. Verify ASCII-only source, identifiers, filenames, and configuration keys.
-49. Walk through market -> analysis -> recommendation -> model portfolio/personal tracking -> report/notification with observable evidence.
-50. Close with known limits, reproducible Windows steps, and the next-phase handoff prompt.
-
-Handoff prompt: Continue Phase 10 only. Verify end-to-end behavior in the Windows UI, keep evidence tied to real state, and list known limitations before declaring completion.
-
-## Market cadence and stale-data policy
-
-- Run an initial market analysis on each market day and refresh every 15 minutes while that market is open. Use the exchange calendar and timezone for each market; BIST and US sessions do not share a clock.
-- Record scheduled time, actual run time, source timestamp, data age, coverage, state, and failure reason. Display last successful run and scheduler health.
-- Recompute regime, benchmark moves, breadth, sector leadership, volatility, and relevant news/event context before refreshing stock recommendations.
-- Compare intraday movement with prior closes and market breadth. A single prior-session fall followed by a sharp rise is context, not an automatic buy/sell rule.
-- Mark delayed, partial, stale, or failed feeds. Suppress or flag affected recommendations under explicit rules; never present an old run as current.
-- Keep cadence configurable by market. A provider outage must not stop the UI or hide last-known timestamps.
-
-## Non-goals
-
-- Broker/account connectivity and order submission.
-- US options or options analytics.
-- Manual backtests.
-- WSL2/Linux-only execution.
-- Paid cloud jobs or production deployment.
-- Claims of real performance from synthetic prototype values.
-
-## Completion rule
-
-A task is complete when its behavior is observable in the Windows application, state is based on actual application data, and limitations are documented. A plan checkbox or CI pass alone does not establish completion.
-
-## Current state and next action
-
-- Repository: `wolcady/M-Bot-Hisse-Quant-Windows`, branch `main`.
-- Phase 1 foundation and typed contracts are verified on Windows.
-- The accepted V0.33 prototype is now archived unchanged in `ui/prototype/v0.33`.
-- The local application is being changed to serve a UI host at `/`; the host will poll `/health` and show real process/feed/analysis state.
-- The UI prototype's existing sample values remain demo-only. No market provider is connected.
-- Python structure follows the PyPA `src` layout. HTTP routes and server lifecycle are split into `interfaces/http/`; `app.py` remains the composition root. Ruff is configured for Python 3.12 in `pyproject.toml`.
-- Module-size and dependency-boundary rules are documented in `docs/PYTHON-ENGINEERING-STRUCTURE.md`.
-
-Next: pull the latest `main`, run the application, and verify the browser UI and status line on Windows. Do not move on to data-provider code until that succeeds.
+## Migration and current state
+Previous 10-phase plan superseded, preserved in Git history. Existing Windows launcher, domain imports and API endpoints user-verified. User confirmed V0.33 UI opens before latest modular refactor. HTTP handler/server split and Ruff configuration committed; latest Windows regression and stop/restart status verification pending. FND and UIX partially evidenced, not blanket-complete under expanded plan. Resume FND/UIX remaining checks and screen contracts before DAT. No provider connected. Do not mark tasks done without evidence.
