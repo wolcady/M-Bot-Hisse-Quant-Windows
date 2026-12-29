@@ -1,0 +1,2 @@
+# Runtime dependency lock for Windows Python 3.12.
+# No third-party runtime dependencies are required yet.
