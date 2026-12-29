@@ -1,0 +1,123 @@
+# M-Bot-Hisse-Quant Windows Master Plan
+
+Status: project kickoff  
+Runtime target: Windows  
+Design reference: V0.33 archived in wolcady/Memobot-Hisse/design/v6/v0.33  
+Execution scope: local/paperless analysis only; no broker orders, options, deployment, or paid cloud execution.
+
+## Product flow
+
+Market analysis -> sector analysis -> stock universe scan -> fundamental/technical/quant analysis -> transparent recommendation -> model portfolio and optional personal tracking -> reports and notifications.
+
+## Phase 1 - Windows foundation and contracts
+
+1. Define supported Windows versions, Python/runtime baseline, and reproducible setup.
+2. Establish the application package layout and configuration boundaries.
+3. Define typed domain records for market, instrument, analysis, recommendation, position, backtest, report, and notification.
+4. Add structured logging, health status, and user-visible unknown/error states.
+5. Create the local UI-to-service API boundary and a minimal runnable shell.
+
+Handoff prompt: Continue Phase 1 only. Inspect the current repository state, follow AGENTS.md, preserve the V0.33 visual reference, and keep source identifiers ASCII-only. Do not add broker or options functionality.
+
+## Phase 2 - Market data and market analysis
+
+6. Define provider adapter interfaces and source/freshness metadata.
+7. Implement instrument and exchange-calendar registries for BIST and US equities.
+8. Add normalized historical and latest market data access with coverage checks.
+9. Build market regime, breadth, volatility, and benchmark analysis.
+10. Expose a market-first analysis screen with timestamps, source, and data-quality status.
+
+Handoff prompt: Continue Phase 2 only. Verify source licensing and data freshness semantics. Show market-level findings before stock-level recommendations.
+
+## Phase 3 - Sector and universe analysis
+
+11. Define sector classification and mapping with provenance.
+12. Calculate sector trend, relative strength, breadth, and risk summaries.
+13. Build a full BIST equity universe ingestion and validation path.
+14. Build a configurable US equity universe and symbol-resolution path.
+15. Add searchable sector and universe ranking screens with explainable filters.
+
+Handoff prompt: Continue Phase 3 only. Keep BIST and US market identity explicit while reusing shared analysis contracts.
+
+## Phase 4 - Extensible analysis plugins
+
+16. Define versioned plugin metadata, inputs, outputs, market support, and health contract.
+17. Add fundamental analysis plugins and point-in-time financial data interfaces.
+18. Add technical analysis plugins and shared indicator computation.
+19. Add plugin registry, configuration, version history, and failure isolation.
+20. Display per-plugin evidence, score contribution, missing inputs, and timestamps in the UI.
+
+Handoff prompt: Continue Phase 4 only. Add plugins through the shared contract; do not fork the entire application per strategy.
+
+## Phase 5 - Quant engine and recommendation scoring
+
+21. Define factor definitions, normalization, universe-aware ranking, and provenance.
+22. Implement quant scoring with explicit component contributions.
+23. Add regime-aware eligibility, confidence calibration, and data sufficiency rules.
+24. Record every candidate, veto, and decision with reproducible inputs.
+25. Expose quant run status, coverage, metrics, lineage, and explanations in Quant Lab.
+
+Handoff prompt: Continue Phase 5 only. Make all scores traceable to data snapshots and versioned methods.
+
+## Phase 6 - Autonomous backtest and validation
+
+26. Define autonomous research schedule and experiment policy.
+27. Add durable job queue, worker lifecycle, progress, cancellation safety, and resume checkpoints.
+28. Implement cost-aware equity backtests with time-correct data and portfolio constraints.
+29. Add walk-forward/out-of-sample validation, drawdown, expectancy, and comparison reports.
+30. Connect backtest results and failures to UI, quant evidence, and model registry.
+
+Handoff prompt: Continue Phase 6 only. Backtests are autonomous; do not build manual test creation. Do not call demo results real research.
+
+## Phase 7 - Recommendation cards and model portfolio
+
+31. Define recommendation lifecycle, expiry, updates, invalidation, and immutable decision snapshot.
+32. Produce entry range, stop, target levels, share quantity, capital amount, and sizing rationale.
+33. Calculate expected return, risk, reward/risk, probability/horizon where evidence supports them.
+34. Add complete fundamental, technical, quant, market, sector, and backtest evidence to recommendation details.
+35. Maintain an isolated simulated model portfolio and show allocation/performance.
+
+Handoff prompt: Continue Phase 7 only. Distinguish scenario return from probability-weighted expected return and label unsupported estimates unavailable.
+
+## Phase 8 - Personal investment tracking and alerts
+
+36. Add user-entered buy, add, partial sale, and full sale records without broker access.
+37. Track average cost, realized/unrealized P&L, fees, and position history.
+38. Compare personal positions with current recommendation and risk state.
+39. Trigger take-profit, stop, invalidation, and stale-data notifications.
+40. Keep the personal ledger independent from the model portfolio and recommendation archive.
+
+Handoff prompt: Continue Phase 8 only. All personal transactions are user-entered records; no order action is available.
+
+## Phase 9 - Reports, notifications, and operations
+
+41. Generate daily, weekly, and monthly market/recommendation/portfolio reports.
+42. Add report archive, previews, and delivery status.
+43. Add notification inbox, read state, deduplication, and channel preferences.
+44. Add system control room with actual service, worker, data, and queue telemetry.
+45. Add local backup/restore procedure and Windows troubleshooting guide.
+
+Handoff prompt: Continue Phase 9 only. Report and notification delivery must show actual success/failure and timestamps.
+
+## Phase 10 - Integration and acceptance
+
+46. Connect all screens to application services while retaining the accepted V0.33 design language.
+47. Verify Windows bootstrap, restart behavior, local persistence, and graceful service failure.
+48. Verify ASCII-only source and configuration naming.
+49. Walk through the end-to-end market-to-recommendation-to-tracking workflow with visible evidence.
+50. Close the phase with known limitations, reproducible run steps, and the next-chat handoff prompt.
+
+Handoff prompt: Continue Phase 10 only. Confirm end-to-end UI behavior, runtime evidence, and known limitations before declaring completion.
+
+## Non-goals
+
+- Broker/account connectivity or order submission.
+- US options and options analytics.
+- Manual backtests.
+- WSL2/Linux-only execution.
+- Paid cloud jobs or production deployment.
+- Claims of real financial performance from synthetic UI data.
+
+## Completion rule
+
+A task is complete only when the behavior works in the Windows application, the relevant UI reflects its state, and the evidence/limitations are documented. A checkbox, placeholder, mock value, or CI pass by itself is not completion.
