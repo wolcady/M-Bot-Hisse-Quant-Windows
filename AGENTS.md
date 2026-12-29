@@ -25,4 +25,7 @@ All code, identifiers, filenames, and configuration keys must be ASCII-only. Use
 - Report unknown, stale, or incomplete data as such; never fabricate live metrics.
 - Keep long-running research outside the UI request thread and expose queue, progress, result, and failure state.
 - Do not mark a task complete until the behavior is visible in the UI and its runtime state can be inspected.
+- Organize Python code by responsibility under the existing `src` layout; keep `app.py` as a composition root.
+- Aim for 200-400 lines per hand-written Python module. Review at 500 lines and require documented sign-off above 800 lines.
+- Run Ruff for lint and formatting as part of the lightweight development workflow; do not add broad test suites without a specific behavior to verify.
 - Keep changes small and scoped to the current phase.
