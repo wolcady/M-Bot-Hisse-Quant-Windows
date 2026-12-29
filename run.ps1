@@ -11,8 +11,11 @@ if ([string]::IsNullOrWhiteSpace($PreviousPythonPath)) {
 }
 
 try {
+    $VenvPython = Join-Path $RepoRoot ".venv\Scripts\python.exe"
     $PythonCommand = Get-Command py -ErrorAction SilentlyContinue
-    if ($PythonCommand) {
+    if (Test-Path $VenvPython) {
+        & $VenvPython -m mbot_hisse_quant.app
+    } elseif ($PythonCommand) {
         & py -3.12 -m mbot_hisse_quant.app
     } else {
         $PythonCommand = Get-Command python -ErrorAction SilentlyContinue
