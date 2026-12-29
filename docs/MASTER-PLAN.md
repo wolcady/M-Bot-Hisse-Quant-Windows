@@ -1,169 +1,153 @@
 # M-Bot-Hisse-Quant Windows Master Plan
 
-Status: Phase 1 foundation implemented and baseline endpoints verified on native Windows; latest domain-contract addition awaits one package import check  
-Runtime target: Windows  
-Design reference: V0.33 archived in wolcady/Memobot-Hisse/design/v6/v0.33  
-Execution scope: local/paperless analysis only; no broker orders, options, deployment, or paid cloud execution.
+Status: Phase 1 foundation verified on Windows; Phase 2 UI integration is in progress  
+Runtime: Windows 10/11, Python 3.12, PowerShell  
+Design: accepted V0.33 prototype from `wolcady/Memobot-Hisse/design/v6/v0.33`, copied unchanged into this repository  
+Scope: BIST and US equities; analysis and recommendations only; no broker connection or order submission; no options; autonomous backtest only
 
 ## Product flow
 
-Market analysis (refresh every 15 minutes) -> sector analysis -> stock universe scan -> fundamental/technical/quant analysis -> transparent recommendation -> model portfolio and optional personal tracking -> reports and notifications.
+Local UI -> market analysis every 15 minutes during each market's session -> sector and universe analysis -> fundamental, technical, and quantitative evidence -> transparent recommendations -> simulated model portfolio and optional personal-position tracking -> reports and notifications.
 
 ## Phase 1 - Windows foundation and contracts
 
-1. Define supported Windows versions, Python/runtime baseline, and reproducible setup.
-2. Establish the application package layout and configuration boundaries.
-3. Define typed domain records for market, instrument, analysis, recommendation, position, backtest, report, and notification.
-4. Add structured logging, health status, and user-visible unknown/error states.
-5. Create the local UI-to-service API boundary and a minimal runnable shell.
+1. Define supported Windows versions, Python baseline, and reproducible setup.
+2. Establish the package layout and local-only configuration.
+3. Define typed records for instruments, data quality, analysis runs, recommendations, position events, backtests, reports, and notifications.
+4. Add process health, structured logging, and explicit unknown/error states.
+5. Create the versioned local API boundary and minimal runnable service shell.
 
-Handoff prompt: Continue Phase 1 only. Inspect the current repository state, follow AGENTS.md, preserve the V0.33 visual reference, and keep source identifiers ASCII-only. Do not add broker or options functionality.
+Status: implemented. User confirmed the native Windows launcher and the root, health, and versioned status endpoints. The latest domain contracts were also imported successfully under Python 3.12.
 
-## Phase 2 - Market data and market analysis
+Handoff prompt: Continue Phase 2 only. Preserve the exact archived V0.33 prototype. Make the local UI open from the Windows application and show real service state without presenting prototype values as live market information. Keep all source identifiers and filenames ASCII-only.
 
-6. Define provider adapter interfaces and source/freshness metadata.
-7. Implement instrument and exchange-calendar registries for BIST and US equities.
-8. Add normalized historical and latest market data access with coverage checks.
-9. Build market regime, breadth, volatility, and benchmark analysis.
-10. Expose a market-first analysis screen with timestamps, source, and data-quality status. Refresh market analysis every 15 minutes during the relevant market day and clearly show the last successful refresh.
+## Phase 2 - UI integration before market data
 
-Handoff prompt: Continue Phase 2 only. Verify source licensing and data freshness semantics. Refresh market analysis every 15 minutes during relevant market days; show last successful refresh, current data age, and stale-feed state. Compare intraday moves with prior closes, market breadth, sectors, volatility, and regime before updating recommendations. Show market-level findings before stock-level recommendations.
+6. Copy the accepted self-contained V0.33 prototype and its manifest/source components into the new repository without editing the archived source.
+7. Serve the UI from the local Windows application at `http://127.0.0.1:8765/`.
+8. Connect the UI host to the local health API and show actual service, market-data, and analysis states.
+9. Preserve prototype navigation and interactions, clearly labeling its sample values as design/demo data.
+10. Verify the UI opens on Windows and that its service-state display updates after the service starts or stops.
 
-## Phase 3 - Sector and universe analysis
+Status: implementation is in progress; Windows browser verification is pending.
 
-11. Define sector classification and mapping with provenance.
-12. Calculate sector trend, relative strength, breadth, and risk summaries.
-13. Build a full BIST equity universe ingestion and validation path.
-14. Build a configurable US equity universe and symbol-resolution path.
-15. Add searchable sector and universe ranking screens with explainable filters.
+Handoff prompt: Continue Phase 2 only. Pull the latest `main`, run `./run.ps1`, and open `http://127.0.0.1:8765/`. Confirm the V0.33 screens and interactions appear, that the top status reflects `/health`, and that the demo label remains clear. Do not change the accepted visual design or start market-data integration until this UI check passes.
 
-Handoff prompt: Continue Phase 3 only. Keep BIST and US market identity explicit while reusing shared analysis contracts.
+## Phase 3 - Market data and market analysis
 
-## Phase 4 - Extensible analysis plugins
+11. Define provider adapter contracts, source attribution, entitlement/feed labels, and freshness metadata.
+12. Implement BIST and US exchange-calendar access with explicit timezone/session boundaries.
+13. Implement normalized latest and historical equity data access with adjustment policy and coverage/gap reporting.
+14. Build market regime, benchmark, breadth, volatility, and session-context analysis.
+15. Expose market-first analysis in the UI, refreshing every 15 minutes during each relevant market session and showing last success, data age, and failures.
 
-16. Define versioned plugin metadata, inputs, outputs, market support, and health contract.
-17. Add fundamental analysis plugins and point-in-time financial data interfaces.
-18. Add technical analysis plugins and shared indicator computation.
-19. Add plugin registry, configuration, version history, and failure isolation.
-20. Display per-plugin evidence, score contribution, missing inputs, and timestamps in the UI.
+Source constraints to resolve before enabling providers:
+- Borsa Istanbul says market data is distributed in real time, delayed, and end-of-day through licensed data vendors. Do not assume a full BIST feed is free. Its official historical-data pages point to the BIST data store.
+- Alpaca's free US stock feed is IEX, a single venue; consolidated SIP access is subscription-dependent, with 15-minute delayed SIP listed in standard access. Label feed scope and delay; do not treat IEX as whole-market breadth.
+- The `exchange_calendars` project is an Apache-2.0 calendar library and registers XIST (Istanbul). Use it only for calendars, not as a market-data provider.
 
-Handoff prompt: Continue Phase 4 only. Add plugins through the shared contract; do not fork the entire application per strategy.
+References: [Borsa Istanbul data dissemination](https://www.borsaistanbul.com/en/data/data-dissemination), [Borsa Istanbul historical-data sales](https://www.borsaistanbul.com/en/data/historical-data-sales), [Alpaca market-data API](https://docs.alpaca.markets/us/docs/about-market-data-api), [Alpaca stock bars](https://docs.alpaca.markets/us/reference/stockbars), [exchange_calendars source](https://github.com/gerrymanoim/exchange_calendars).
 
-## Phase 5 - Quant engine and recommendation scoring
+Handoff prompt: Continue Phase 3 only. Compare provider coverage, licensing, update delay, historical depth, corporate actions, symbols, cost, and personal-use terms. Keep adapters replaceable and label coverage. Never silently substitute a partial feed for a full-market feed.
 
-21. Define factor definitions, normalization, universe-aware ranking, and provenance.
-22. Implement quant scoring with explicit component contributions.
-23. Add regime-aware eligibility, confidence calibration, data sufficiency rules, and recommendation refresh behavior for each 15-minute market-analysis cycle.
-24. Record every candidate, veto, and decision with reproducible inputs.
-25. Expose quant run status, coverage, metrics, lineage, and explanations in Quant Lab.
+## Phase 4 - Sector and universe analysis
 
-Handoff prompt: Continue Phase 5 only. Make all scores traceable to data snapshots and versioned methods.
+16. Define market-specific symbol and instrument identity, listing state, currency, and sector provenance.
+17. Build full BIST equity-universe ingestion and validation.
+18. Build configurable US equity-universe ingestion, symbol resolution, and listing filters.
+19. Calculate sector trends, relative strength, breadth, and risk summaries.
+20. Add searchable sector/universe rankings and connect their filters and empty states to real application state.
 
-## Phase 6 - Autonomous backtest and validation
+Handoff prompt: Continue Phase 4 only. Keep BIST and US identities explicit and expose universe coverage, exclusions, and timestamps.
 
-26. Define autonomous research schedule and experiment policy.
-27. Add durable job queue, worker lifecycle, progress, cancellation safety, and resume checkpoints.
-28. Implement cost-aware equity backtests with time-correct data and portfolio constraints.
-29. Add walk-forward/out-of-sample validation, drawdown, expectancy, and comparison reports.
-30. Connect backtest results and failures to UI, quant evidence, and model registry.
+## Phase 5 - Extensible fundamental and technical analysis
 
-Handoff prompt: Continue Phase 6 only. Backtests are autonomous; do not build manual test creation. Do not call demo results real research.
+21. Define versioned analysis-plugin metadata, inputs, outputs, market support, and health contracts.
+22. Add point-in-time fundamental-data interfaces and initial fundamental analysis plugins.
+23. Add technical-analysis plugins and shared indicator computation.
+24. Add plugin registry, configuration, version history, and failure isolation.
+25. Show each plugin's evidence, contribution, missing inputs, and source timestamps in the UI.
+
+Handoff prompt: Continue Phase 5 only. New analysis must use the shared plugin contract. Preserve missing/late states and point-in-time financial data rules.
+
+## Phase 6 - Quant engine and autonomous backtest
+
+26. Define factor methods, normalization, universe-aware ranks, and reproducible provenance.
+27. Implement quant scores with visible component contributions, eligibility, and data sufficiency.
+28. Record candidates, vetoes, decisions, input snapshots, and method versions.
+29. Run autonomous, queued backtest research with progress, safe cancellation, and resumable jobs; do not add manual backtest creation.
+30. Add cost-aware, time-correct validation, walk-forward/out-of-sample results, drawdown, expectancy, and comparisons to Quant Lab.
+
+Handoff prompt: Continue Phase 6 only. Show quant and backtest lineage, failures, costs, sample sizes, and out-of-sample evidence. Never label synthetic or incomplete results as validated performance.
 
 ## Phase 7 - Recommendation cards and model portfolio
 
-31. Define recommendation lifecycle, expiry, updates, invalidation, and immutable decision snapshot.
-32. Produce entry range, stop, target levels, share quantity, capital amount, and sizing rationale.
-33. Calculate expected return, risk, reward/risk, probability/horizon where evidence supports them.
-34. Add complete fundamental, technical, quant, market, sector, and backtest evidence to recommendation details.
-35. Maintain an isolated simulated model portfolio and show allocation/performance.
+31. Define recommendation lifecycle, expiry, update/invalidation rules, and immutable decision snapshots.
+32. Calculate entry range, stop, targets, quantity, capital, and sizing rationale.
+33. Calculate expected return, risk, reward/risk, and horizon only where evidence supports each value.
+34. Present market, sector, fundamental, technical, quant, and backtest evidence on detailed cards.
+35. Maintain a simulated model portfolio that is separate from personal investments.
 
-Handoff prompt: Continue Phase 7 only. Distinguish scenario return from probability-weighted expected return and label unsupported estimates unavailable.
+Handoff prompt: Continue Phase 7 only. Make buy/hold/exit recommendations explainable; distinguish scenario return from probability-weighted expected return and show unsupported values as unavailable.
 
 ## Phase 8 - Personal investment tracking and alerts
 
-36. Add user-entered buy, add, partial sale, and full sale records without broker access.
-37. Track average cost, realized/unrealized P&L, fees, and position history.
-38. Compare personal positions with current recommendation and risk state.
-39. Trigger take-profit, stop, invalidation, and stale-data notifications; refresh monitored market and position context on the 15-minute analysis cycle.
-40. Keep the personal ledger independent from the model portfolio and recommendation archive.
+36. Record user-entered buys, adds, partial sales, and full sales; never submit an order.
+37. Track average cost, fees, realized/unrealized P&L, and position history.
+38. Compare personal positions with current market, recommendation, and risk state.
+39. Alert on take-profit, stop, invalidation, recommendation expiry, and stale data.
+40. Keep personal transactions, model portfolio, and recommendation archive separate.
 
-Handoff prompt: Continue Phase 8 only. All personal transactions are user-entered records; no order action is available.
+Handoff prompt: Continue Phase 8 only. All personal trades are user-entered records. Confirm alerts are deduplicated and tied to the source data/run that triggered them.
 
 ## Phase 9 - Reports, notifications, and operations
 
-41. Generate daily, weekly, and monthly market/recommendation/portfolio reports.
-42. Add report archive, previews, and delivery status.
+41. Generate daily, weekly, and monthly market, recommendation, and portfolio reports.
+42. Add report archive, preview, and delivery status.
 43. Add notification inbox, read state, deduplication, and channel preferences.
-44. Add system control room with actual service, worker, data, and queue telemetry.
-45. Add local backup/restore procedure and Windows troubleshooting guide.
+44. Show actual service, worker, data-provider, scheduler, and queue telemetry in the control room.
+45. Document local backup/restore and Windows troubleshooting.
 
-Handoff prompt: Continue Phase 9 only. Report and notification delivery must show actual success/failure and timestamps.
+Handoff prompt: Continue Phase 9 only. Report delivery and alerts must show actual success/failure, timestamps, and source context. No external message should be sent without explicit user authorization.
 
 ## Phase 10 - Integration and acceptance
 
-46. Connect all screens to application services while retaining the accepted V0.33 design language.
-47. Verify Windows bootstrap, restart behavior, local persistence, and graceful service failure.
-48. Verify ASCII-only source and configuration naming.
-49. Walk through the end-to-end market-to-recommendation-to-tracking workflow with visible evidence.
-50. Close the phase with known limitations, reproducible run steps, and the next-chat handoff prompt.
+46. Connect all screens to application services while preserving the accepted V0.33 design language.
+47. Verify Windows startup, stop/restart, persistence, and graceful provider/worker failures.
+48. Verify ASCII-only source, identifiers, filenames, and configuration keys.
+49. Walk through market -> analysis -> recommendation -> model portfolio/personal tracking -> report/notification with observable evidence.
+50. Close with known limits, reproducible Windows steps, and the next-phase handoff prompt.
 
-Handoff prompt: Continue Phase 10 only. Confirm end-to-end UI behavior, runtime evidence, and known limitations before declaring completion.
+Handoff prompt: Continue Phase 10 only. Verify end-to-end behavior in the Windows UI, keep evidence tied to real state, and list known limitations before declaring completion.
 
-## Market analysis cadence and decision policy
+## Market cadence and stale-data policy
 
-- Schedule a market analysis refresh every 15 minutes during relevant exchange trading days. Use each market's own calendar and timezone; do not assume BIST and US sessions overlap.
-- Store scheduled time, actual run time, source timestamps, data age, coverage, run status, and failure reason. The UI must show the last successful analysis and must never present stale data as current.
-- Recompute market regime, benchmark moves, breadth, sector leadership, volatility, and relevant news/event context before recalculating stock candidates.
-- Compare intraday changes with prior closes and the broader market. A single prior-day decline followed by a sharp rise is context for analysis, not by itself a buy/sell rule.
-- When data is incomplete, delayed, or a scheduled run fails, label the analysis stale/partial and suppress or flag affected recommendations according to explicit data-quality rules. Do not silently reuse old outputs as fresh.
-- Keep the 15-minute cadence configurable by market and expose scheduler health, duration, missed runs, and next run in the Control and Market screens.
+- Run an initial market analysis on each market day and refresh every 15 minutes while that market is open. Use the exchange calendar and timezone for each market; BIST and US sessions do not share a clock.
+- Record scheduled time, actual run time, source timestamp, data age, coverage, state, and failure reason. Display last successful run and scheduler health.
+- Recompute regime, benchmark moves, breadth, sector leadership, volatility, and relevant news/event context before refreshing stock recommendations.
+- Compare intraday movement with prior closes and market breadth. A single prior-session fall followed by a sharp rise is context, not an automatic buy/sell rule.
+- Mark delayed, partial, stale, or failed feeds. Suppress or flag affected recommendations under explicit rules; never present an old run as current.
+- Keep cadence configurable by market. A provider outage must not stop the UI or hide last-known timestamps.
 
 ## Non-goals
 
-- Broker/account connectivity or order submission.
-- US options and options analytics.
+- Broker/account connectivity and order submission.
+- US options or options analytics.
 - Manual backtests.
 - WSL2/Linux-only execution.
 - Paid cloud jobs or production deployment.
-- Claims of real financial performance from synthetic UI data.
+- Claims of real performance from synthetic prototype values.
 
 ## Completion rule
 
-A task is complete only when the behavior works in the Windows application, the relevant UI reflects its state, and the evidence/limitations are documented. A checkbox, placeholder, mock value, or CI pass by itself is not completion.
+A task is complete when its behavior is observable in the Windows application, state is based on actual application data, and limitations are documented. A plan checkbox or CI pass alone does not establish completion.
 
+## Current state and next action
 
-## Current project state
+- Repository: `wolcady/M-Bot-Hisse-Quant-Windows`, branch `main`.
+- Phase 1 foundation and typed contracts are verified on Windows.
+- The accepted V0.33 prototype is now archived unchanged in `ui/prototype/v0.33`.
+- The local application is being changed to serve a UI host at `/`; the host will poll `/health` and show real process/feed/analysis state.
+- The UI prototype's existing sample values remain demo-only. No market provider is connected.
 
-- Repository: wolcady/M-Bot-Hisse-Quant-Windows, default branch main.
-- Phase 1 contains the Windows backend shell, PowerShell launcher, API boundary, and typed product domain contracts. The user confirmed the native Windows launcher plus root, health, and status endpoints worked before the latest typed-contract addition.
-- Accepted design source remains in wolcady/Memobot-Hisse/design/v6/v0.33. Treat it as a read-only reference.
-- Platform decision: Windows. WSL2 is not part of the runtime plan.
-- Cadence decision: run an initial market analysis for each market day and refresh every 15 minutes while that market is open. Use the exchange calendar and timezone for each market. A failed or stale refresh must be visible and must not silently refresh recommendations from old data.
-- Scope decision: BIST and US stocks only; no options, broker connection, or order submission. Backtest is autonomous only.
-
-## Recommended next action
-
-Pull the current `main` branch on Windows and run the package import check and documented endpoints. If those pass, close Phase 1 and begin Phase 2 market-data/provider evaluation. Keep market data and analysis logic in Phase 2.
-
-Suggested next-chat prompt:
-
-> Continue M-Bot-Hisse-Quant-Windows Phase 1 from `docs/MASTER-PLAN.md`. The user confirmed the native Windows launcher, root, health, and status endpoints. Pull the latest `main`, import `mbot_hisse_quant.contracts` under Python 3.12, and repeat the endpoint smoke check. If successful, close Phase 1 and proceed to Phase 2 provider and market-data contracts. Keep the V0.33 reference read-only and source identifiers ASCII-only. No broker/order integration, US options, manual backtest, WSL2 requirement, paid cloud, or design edits. At phase close, report evidence and prepare the next-phase prompt.
-
-
-## Phase 1 progress record
-
-Implemented:
-- Python 3.12 project metadata, package layout, PowerShell launcher, local-only configuration validation, and structured service logging.
-- Local HTTP shell with root, health, versioned capability status, JSON errors, and documented API boundary.
-- Typed domain contracts for instruments, data quality, analysis runs, recommendations, user-entered position events, autonomous backtest runs, reports, and notifications.
-- Windows setup and manual smoke-check instructions.
-
-User verification:
-- The user ran the launcher on native Windows and confirmed successful responses from `/`, `/health`, and `/api/v1/status`.
-- A subsequent launcher fix added the `src` package path; the user then confirmed the service started successfully.
-
-Remaining Phase 1 check:
-- Import the latest domain contract module under Python 3.12 after pulling the newest commit. Then repeat the endpoint smoke check to close Phase 1.
-
-Known limits:
-- This is a backend shell, not the V0.33 UI. Persistence, market data, analysis, scheduling, and recommendations are not implemented.
+Next: pull the latest `main`, run the application, and verify the browser UI and status line on Windows. Do not move on to data-provider code until that succeeds.
