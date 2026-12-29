@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "m-bot-hisse-quant"
+version = "0.1.0"
+description = "Windows-first local research assistant for BIST and US equities"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+mbot-hisse-quant = "mbot_hisse_quant.app:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
