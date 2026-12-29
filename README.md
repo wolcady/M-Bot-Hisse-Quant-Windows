@@ -37,4 +37,4 @@ Requires Python 3.12 on Windows. From PowerShell, run `./run.ps1`, then open `ht
 
 Windows verification steps are in [docs/WINDOWS-SETUP.md](docs/WINDOWS-SETUP.md). The local API contract is in [docs/API-CONTRACT.md](docs/API-CONTRACT.md). The archived V0.33 source is under [ui/prototype/v0.33](ui/prototype/v0.33).
 
-See [docs/MASTER-PLAN.md](docs/MASTER-PLAN.md) for the phased plan.
+See [docs/MASTER-PLAN.md](docs/MASTER-PLAN.md) for the phased plan and [docs/PYTHON-ENGINEERING-STRUCTURE.md](docs/PYTHON-ENGINEERING-STRUCTURE.md) for the source layout and module-size rules.
