@@ -6,7 +6,7 @@ Transport: local HTTP, JSON responses, UTF-8 content type.
 
 ## GET /
 
-Serves the local UI host. It embeds the exact archived V0.33 design prototype and polls `/health` to display service, market-data, and analysis states. The prototype still contains synthetic demo values and is not evidence of live functionality.
+Serves the live UI host and polls `/health` for service, market-data and analysis states. No synthetic financial values are displayed. `/ui/demo.html` separately embeds the archived V0.33 prototype with an explicit demo label.
 
 ## GET /api
 
@@ -51,3 +51,7 @@ Money and price values use decimal types in Python. Missing or unsupported recom
 - Missing/unknown values remain explicitly unknown; no synthetic market values are returned.
 - This API currently has no write endpoints and no persistence.
 - No broker, order, options, market-analysis, or recommendation endpoint exists in Phase 1.
+
+## Planned screen contracts
+
+See UI-SCREEN-CONTRACTS.md. Screen endpoints are not implemented yet.
