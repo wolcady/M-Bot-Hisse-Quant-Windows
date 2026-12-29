@@ -6,6 +6,10 @@ Transport: local HTTP, JSON responses, UTF-8 content type.
 
 ## GET /
 
+Serves the local UI host. It embeds the exact archived V0.33 design prototype and polls `/health` to display service, market-data, and analysis states. The prototype still contains synthetic demo values and is not evidence of live functionality.
+
+## GET /api
+
 Returns service discovery links for the local shell.
 
 ## GET /health
