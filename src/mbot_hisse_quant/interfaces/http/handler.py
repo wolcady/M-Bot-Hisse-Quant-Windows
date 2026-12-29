@@ -1,15 +1,14 @@
 """HTTP routes for the local UI and versioned API."""
 
-from datetime import datetime, timezone
-from http.server import BaseHTTPRequestHandler
 import json
 import logging
 import mimetypes
+from datetime import UTC, datetime
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlparse
 
 from mbot_hisse_quant import __version__
-
 
 LOGGER = logging.getLogger("mbot_hisse_quant.http")
 UI_ROOT = Path(__file__).resolve().parents[4] / "ui"
@@ -33,7 +32,7 @@ class RequestHandler(BaseHTTPRequestHandler):
                     "status": "ok",
                     "market_data": "not_connected",
                     "analysis": "not_implemented",
-                    "timestamp": datetime.now(timezone.utc).isoformat(),
+                    "timestamp": datetime.now(UTC).isoformat(),
                 },
             )
             return
@@ -70,9 +69,7 @@ class RequestHandler(BaseHTTPRequestHandler):
 
     def _serve_ui(self, request_path: str) -> None:
         relative_path = (
-            "index.html"
-            if request_path in {"/", "/ui"}
-            else request_path.removeprefix("/ui/")
+            "index.html" if request_path in {"/", "/ui"} else request_path.removeprefix("/ui/")
         )
         ui_root = UI_ROOT.resolve()
         file_path = (ui_root / relative_path).resolve()
