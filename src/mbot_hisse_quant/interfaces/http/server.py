@@ -1,11 +1,10 @@
 """Local HTTP server lifecycle."""
 
-from http.server import ThreadingHTTPServer
 import logging
+from http.server import ThreadingHTTPServer
 
 from mbot_hisse_quant.config import AppConfig
 from mbot_hisse_quant.interfaces.http.handler import RequestHandler
-
 
 LOGGER = logging.getLogger("mbot_hisse_quant")
 
