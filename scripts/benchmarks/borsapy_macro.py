@@ -27,7 +27,9 @@ def main():
                     rows=len(value),
                     columns=list(map(str, value.columns)),
                     missing=value.isna().sum().to_dict(),
-                    sample=json.loads(value.tail(3).reset_index().to_json(orient="records", date_format="iso")),
+                    sample=json.loads(
+                        value.tail(3).reset_index().to_json(orient="records", date_format="iso")
+                    ),
                 )
             elif isinstance(value, list):
                 row.update(status="ok" if value else "empty", rows=len(value), sample=value[:5])
