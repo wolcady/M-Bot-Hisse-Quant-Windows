@@ -149,5 +149,7 @@ A task is complete when its behavior is observable in the Windows application, s
 - The accepted V0.33 prototype is now archived unchanged in `ui/prototype/v0.33`.
 - The local application is being changed to serve a UI host at `/`; the host will poll `/health` and show real process/feed/analysis state.
 - The UI prototype's existing sample values remain demo-only. No market provider is connected.
+- Python structure follows the PyPA `src` layout. HTTP routes and server lifecycle are split into `interfaces/http/`; `app.py` remains the composition root. Ruff is configured for Python 3.12 in `pyproject.toml`.
+- Module-size and dependency-boundary rules are documented in `docs/PYTHON-ENGINEERING-STRUCTURE.md`.
 
 Next: pull the latest `main`, run the application, and verify the browser UI and status line on Windows. Do not move on to data-provider code until that succeeds.
