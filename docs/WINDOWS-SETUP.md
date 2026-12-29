@@ -8,6 +8,10 @@
 
 No WSL2, broker account, market-data credentials, or paid service is required.
 
+## Prepare the isolated runtime
+
+Run `./setup.ps1` from the repository root. It creates `.venv` using Python 3.12, installs the hash-locked runtime requirements and runs `pip check`. The runtime lock is currently empty because the service uses only the standard library. Future runtime dependencies must be pinned with transitive hashes and validated on Windows. The launcher prefers `.venv` when present; the existing system Python fallback is retained during foundation migration. Development tools are separate and are not installed by setup.
+
 ## Start the service
 
 From the repository root in PowerShell:
@@ -47,4 +51,4 @@ To test invalid configuration, set `MBOT_PORT` to a non-number or an out-of-rang
 
 ## Current limits
 
-This is a minimal backend shell. It does not start the V0.33 UI, save data, connect to a market provider, run analysis, create recommendations, or schedule the 15-minute market refresh. Those features belong to later phases.
+This is a minimal backend shell. It serves the V0.33 demo UI but does not save data, connect to a market provider, run analysis, create recommendations, or schedule the 15-minute market refresh. Those features belong to later phases.
