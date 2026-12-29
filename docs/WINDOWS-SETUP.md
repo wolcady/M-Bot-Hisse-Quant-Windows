@@ -16,7 +16,7 @@ From the repository root in PowerShell:
 ./run.ps1
 ```
 
-The service should report that it is listening on `http://127.0.0.1:8765`. Keep this terminal open while checking the endpoints.
+The service should report that it is listening on `http://127.0.0.1:8765`. Keep this terminal open and open `http://127.0.0.1:8765/` in a browser. The accepted V0.33 prototype should appear with a status line showing API health, market-data state, and analysis state.
 
 ## Verify in a second PowerShell window
 
@@ -28,7 +28,7 @@ Invoke-RestMethod http://127.0.0.1:8765/api/v1/status
 
 Expected behavior:
 
-- Root returns service discovery links.
+- Root serves the V0.33 UI host; `/api` returns service discovery links.
 - Health returns `status: ok`, `market_data: not_connected`, and `analysis: not_implemented`.
 - Versioned status reports analysis and recommendations as not implemented and broker orders/options as out of scope.
 - Unknown paths return HTTP 404.
