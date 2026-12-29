@@ -152,4 +152,4 @@ Data constraints: BIST licensed vendor access and historical coverage must be ve
 - FIN-006: Operational observation and acceptance
 
 ## Migration and current state
-Previous 10-phase plan superseded, preserved in Git history. Existing Windows launcher, domain imports and API endpoints user-verified. User confirmed V0.33 UI opens before latest modular refactor. HTTP handler/server split and Ruff configuration committed; latest Windows regression and stop/restart status verification pending. FND and UIX partially evidenced, not blanket-complete under expanded plan. Resume FND/UIX remaining checks and screen contracts before DAT. No provider connected. Do not mark tasks done without evidence.
+Previous 10-phase plan superseded, preserved in Git history. FND accepted 2026-12-29: 6/96 tasks, 1/16 phases. See docs/phases/FND-CLOSE.md for CI and user-confirmed Windows evidence. UIX is next; existing prototype host is partially evidenced, archive hash and screen contracts pending. No provider connected. Do not mark tasks done without evidence.
