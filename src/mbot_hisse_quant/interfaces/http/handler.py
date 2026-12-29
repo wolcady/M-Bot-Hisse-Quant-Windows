@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlparse
+from uuid import uuid4
 
 from mbot_hisse_quant import __version__
 
@@ -18,6 +19,22 @@ class RequestHandler(BaseHTTPRequestHandler):
     server_version = "M-Bot-Hisse-Quant/0.1"
 
     def do_GET(self) -> None:
+        self.request_id = uuid4().hex
+        self.response_started = False
+        try:
+            self._dispatch_get()
+        except (BrokenPipeError, ConnectionResetError):
+            LOGGER.info("Client disconnected: %s", self.request_id)
+        except Exception:
+            LOGGER.exception("Request failed: %s", self.request_id)
+            if not self.response_started:
+                self._send_error(500, "internal_error", "Request failed.")
+
+    def send_response(self, code: int, message: str | None = None) -> None:
+        self.response_started = True
+        super().send_response(code, message)
+
+    def _dispatch_get(self) -> None:
         path = urlparse(self.path).path
         if path in {"/", "/ui"} or path.startswith("/ui/"):
             self._serve_ui(path)
@@ -62,7 +79,7 @@ class RequestHandler(BaseHTTPRequestHandler):
                 },
             )
             return
-        self._send_json(404, {"error": "not_found"})
+        self._send_error(404, "not_found", "Resource not found.")
 
     def log_message(self, format_string: str, *args: object) -> None:
         LOGGER.info("%s - %s", self.address_string(), format_string % args)
@@ -74,7 +91,7 @@ class RequestHandler(BaseHTTPRequestHandler):
         ui_root = UI_ROOT.resolve()
         file_path = (ui_root / relative_path).resolve()
         if not file_path.is_relative_to(ui_root) or not file_path.is_file():
-            self._send_json(404, {"error": "not_found"})
+            self._send_error(404, "not_found", "Resource not found.")
             return
 
         content = file_path.read_bytes()
@@ -93,6 +110,12 @@ class RequestHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-cache")
         self.end_headers()
         self.wfile.write(content)
+
+    def _send_error(self, status: int, code: str, message: str) -> None:
+        self._send_json(
+            status,
+            {"error": code, "message": message, "request_id": self.request_id},
+        )
 
     def _send_json(self, status_code: int, payload: dict[str, object]) -> None:
         content = json.dumps(payload, ensure_ascii=True).encode("ascii")
