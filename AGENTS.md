@@ -29,3 +29,15 @@ All code, identifiers, filenames, and configuration keys must be ASCII-only. Use
 - Aim for 200-400 lines per hand-written Python module. Review at 500 lines and require documented sign-off above 800 lines.
 - Run Ruff for lint and formatting as part of the lightweight development workflow; do not add broad test suites without a specific behavior to verify.
 - Keep changes small and scoped to the current phase.
+
+## Approved master plan and phase discipline
+
+- docs/MASTER-PLAN.md V1.0 is authoritative: 16 phases and 96 tasks.
+- Scan BIST full equity universe and eligible US equities. Refresh market context every 15 minutes during each exchange session.
+- New-entry technical scanning is forbidden unless fundamental eligibility is PASS. FAIL and UNKNOWN are excluded with recorded reasons. Existing positions remain monitored for risk and exits.
+- Implement nine fundamental modules and sixteen independent technical strategy candidates through versioned plugin contracts.
+- Optimize bounded parameters and weights only with chronological validation, locked OOS evidence, champion-challenger gates, shadow testing, versioning and rollback. No forced buy or uncontrolled self-modification.
+- Keep separate BIST and US model portfolios and an independent personal ledger.
+- Use one CI workflow. Keep dependencies minimal and reproducible; benchmark Windows compatibility and licensing before accepting repositories.
+- Preserve V0.33 design and replace demo values with real state screen by screen.
+- At each phase close, record evidence, open risks, dependency decisions, local tasks and a detailed next-chat handoff. Do not claim unverified completion. Keep main pull-ready.
