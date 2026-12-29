@@ -34,6 +34,12 @@ Returns implemented and out-of-scope capabilities for the UI to render an honest
 
 Unknown paths return HTTP 404 with `{"error":"not_found"}`.
 
+## Domain contracts
+
+The Phase 1 Python package defines typed records for instruments, data quality, analysis runs, recommendations, user-entered position events, autonomous backtest runs, reports, and notifications. These are domain contracts only; they do not imply that a data provider, analysis engine, persistence layer, or UI workflow is implemented.
+
+Money and price values use decimal types in Python. Missing or unsupported recommendation values remain `null`; the application must not invent targets, stops, quantities, or return estimates.
+
 ## UI integration rules
 
 - UI reads state through this versioned local API boundary.
