@@ -18,21 +18,30 @@
     a { color: #a8c8e2; text-decoration: none; }
     a:hover { text-decoration: underline; }
     nav { margin-left: auto; display: flex; gap: 12px; }
-    iframe { display: block; width: 100%; height: 100%; min-height: 0; border: 0; background: #08090b; }
+    main { padding: 24px; }
+    .panel { max-width: 760px; padding: 20px; border: 1px solid #303943; border-radius: 8px; background: #151a20; }
+    .panel p { color: #bdc8d2; }
     @media (max-width: 640px) { header { gap: 8px; padding: 8px; } nav { width: 100%; margin: 0; } }
   </style>
 </head>
 <body>
   <header>
     <strong>M-BOT-HISSE-QUANT</strong>
-    <span class="tag">V0.33 · DEMO DEGERLERI</span>
+    <span class="tag">CANLI SISTEM</span>
     <span id="state" role="status" aria-live="polite">Yerel servis durumu kontrol ediliyor...</span>
     <nav>
+      <a href="/ui/demo.html">V0.33 Demo</a>
       <a href="/health" target="_blank" rel="noreferrer">Health</a>
       <a href="/api/v1/status" target="_blank" rel="noreferrer">API durumu</a>
     </nav>
   </header>
-  <iframe title="M-Bot Hisse V0.33 tasarim prototipi" src="/ui/prototype/v0.33/prototype.html"></iframe>
+  <main>
+    <section class="panel">
+      <h1>Canli sistem</h1>
+      <p>Finansal veriler ve analizler henuz bagli degil. Ornek fiyat, getiri veya sinyal gosterilmez.</p>
+      <p>Onayli V0.33 tasarimini <a href="/ui/demo.html">demo ekraninda</a> inceleyebilirsiniz.</p>
+    </section>
+  </main>
   <script type="module" src="/ui/runtime/service-state.js"></script>
 </body>
 </html>
