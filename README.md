@@ -31,4 +31,8 @@ Treat it as a visual and interaction reference. Do not modify the source design.
 - A task is complete when its behavior is connected to the UI and observable with real application state; a task label or successful CI run alone is insufficient.
 - No broker credentials, order APIs, options, paid cloud execution, or deployment are part of the initial project.
 
+## Local development shell
+
+Requires Python 3.12 on Windows. From PowerShell, run `./run.ps1`, then open `http://127.0.0.1:8765/health`. The current service is a foundation-only health shell; it has no market feed, analysis, recommendations, or persistent storage. Stop with Ctrl+C.
+
 See [docs/MASTER-PLAN.md](docs/MASTER-PLAN.md) for the phased plan.
